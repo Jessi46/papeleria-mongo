@@ -1,0 +1,124 @@
+[{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d54"
+  },
+  "codigo": "CUA-001",
+  "nombre": "Cuaderno espiral 100 hojas",
+  "precio": 18.5,
+  "stock": 40,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d51"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d55"
+  },
+  "codigo": "CUA-002",
+  "nombre": "Libreta de bolsillo",
+  "precio": 7,
+  "stock": 60,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d51"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d56"
+  },
+  "codigo": "CUA-003",
+  "nombre": "Cuaderno cosido 80 hojas",
+  "precio": 12,
+  "stock": 35,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d51"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d57"
+  },
+  "codigo": "ESC-001",
+  "nombre": "Lápiz HB",
+  "precio": 1.5,
+  "stock": 200,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d52"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d58"
+  },
+  "codigo": "ESC-002",
+  "nombre": "Lapicero azul",
+  "precio": 2.5,
+  "stock": 150,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d52"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d59"
+  },
+  "codigo": "ESC-003",
+  "nombre": "Marcador permanente negro",
+  "precio": 6.5,
+  "stock": 80,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d52"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d5a"
+  },
+  "codigo": "ESC-004",
+  "nombre": "Borrador blanco",
+  "precio": 1,
+  "stock": 120,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d52"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d5b"
+  },
+  "codigo": "ART-001",
+  "nombre": "Caja de crayones 12",
+  "precio": 12,
+  "stock": 70,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d53"
+  },
+  "etiquetas": [
+    "infantil",
+    "colores"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d5c"
+  },
+  "codigo": "ART-002",
+  "nombre": "Témperas 6 colores",
+  "precio": 25,
+  "stock": 30,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d53"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d5d"
+  },
+  "codigo": "ART-003",
+  "nombre": "Set de 3 pinceles",
+  "precio": 15.5,
+  "stock": 25,
+  "categoria_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d53"
+  }
+}]

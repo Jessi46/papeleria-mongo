@@ -1,0 +1,43 @@
+[{
+  "_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d5e"
+  },
+  "nombre": "Consumidor Final",
+  "nit": "CF"
+},
+{
+  "_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d5f"
+  },
+  "nombre": "Ana López",
+  "nit": "1234567-8",
+  "telefono": "5555-1234",
+  "direccion": {
+    "zona": 3,
+    "ciudad": "Quetzaltenango"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d60"
+  },
+  "nombre": "Carlos Méndez",
+  "nit": "7654321-0",
+  "telefono": "5555-4321",
+  "direccion": {
+    "zona": 3,
+    "ciudad": "Quetzaltenango"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d61"
+  },
+  "nombre": "María Pérez",
+  "nit": "9988776-5",
+  "telefono": "5555-9876",
+  "direccion": {
+    "zona": 5,
+    "ciudad": "Quetzaltenango"
+  }
+}]

@@ -1,0 +1,98 @@
+[{
+  "_id": {
+    "$oid": "6b064e0af2ca5cbf23c09d62"
+  },
+  "cliente_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d5f"
+  },
+  "fecha": {
+    "$date": "2026-11-25T02:55:06.293Z"
+  },
+  "items": [
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d54"
+      },
+      "nombre": "Cuaderno espiral 100 hojas",
+      "cantidad": 2,
+      "precio": 18.5
+    },
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d57"
+      },
+      "nombre": "Lápiz HB",
+      "cantidad": 5,
+      "precio": 1.5
+    }
+  ],
+  "total": 44.5
+},
+{
+  "_id": {
+    "$oid": "6b064e0af2ca5cbf23c09d63"
+  },
+  "cliente_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d60"
+  },
+  "fecha": {
+    "$date": "2026-11-25T02:55:06.300Z"
+  },
+  "items": [
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d58"
+      },
+      "nombre": "Lapicero azul",
+      "cantidad": 3,
+      "precio": 2.25
+    },
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d59"
+      },
+      "nombre": "Marcador permanente negro",
+      "cantidad": 2,
+      "precio": 6.5
+    }
+  ],
+  "total": 19.75
+},
+{
+  "_id": {
+    "$oid": "6b064e0af2ca5cbf23c09d64"
+  },
+  "cliente_id": {
+    "$oid": "6b064de8f2ca5cbf23c09d61"
+  },
+  "fecha": {
+    "$date": "2026-11-25T02:55:06.303Z"
+  },
+  "items": [
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d5c"
+      },
+      "nombre": "Témperas 6 colores",
+      "cantidad": 1,
+      "precio": 25
+    },
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d5d"
+      },
+      "nombre": "Set de 3 pinceles",
+      "cantidad": 1,
+      "precio": 15.5
+    },
+    {
+      "producto_id": {
+        "$oid": "6b064dcbf2ca5cbf23c09d5a"
+      },
+      "nombre": "Borrador blanco",
+      "cantidad": 2,
+      "precio": 1
+    }
+  ],
+  "total": 42.5
+}]

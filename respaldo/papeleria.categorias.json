@@ -1,0 +1,21 @@
+[{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d51"
+  },
+  "nombre": "Cuadernos",
+  "descripcion": "Cuadernos y libretas"
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d52"
+  },
+  "nombre": "Escritura",
+  "descripcion": "Lápices, lapiceros y marcadores"
+},
+{
+  "_id": {
+    "$oid": "6b064dcbf2ca5cbf23c09d53"
+  },
+  "nombre": "Arte",
+  "descripcion": "Colores, crayones y pinturas"
+}]
