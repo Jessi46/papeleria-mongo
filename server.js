@@ -1,16 +1,10 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
+// server.js · Punto de arranque: conecta a MongoDB y enciende el servidor
+require('dotenv').config();
+const app = require('./src/app');
+const conectarDB = require('./src/config/db');
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+const PORT = process.env.PORT || 3000;
 
-app.get('/api/salud', (req, res) => res.json({ estado: 'ok' }));
-
-mongoose.connect('mongodb://127.0.0.1:27017/papeleria')
-  .then(() => {
-    console.log('Conectado a MongoDB');
-    app.listen(3000, () => console.log('API en http://localhost:3000'));
-  })
-  .catch((error) => console.error('No se pudo conectar:', error.message));
+conectarDB().then(() => {
+  app.listen(PORT, () => console.log(`API lista en http://localhost:${PORT}`));
+});
