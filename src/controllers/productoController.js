@@ -42,3 +42,13 @@ exports.eliminar = async (req, res, next) => {
     res.status(204).end();
   } catch (err) { next(err); }
 };
+// POST /api/productos/:id/imagen  (campo del formulario: "imagen")
+exports.subirImagen = async (req, res, next) => {
+  try {
+    if (!req.file) return res.status(400).json({ ok: false, error: 'Adjunta una imagen en el campo "imagen"' });
+    const producto = await Producto.findByIdAndUpdate(
+      req.params.id, { imagen: `/uploads/${req.file.filename}` }, { new: true });
+    if (!producto) return res.status(404).json({ ok: false, error: 'Producto no encontrado' });
+    res.json({ ok: true, datos: producto });
+  } catch (err) { next(err); }
+};

@@ -1,2 +1,7 @@
 node_modules/
 .env
+.env.*
+!.env.ejemplo
+!.env.produccion.ejemplo
+uploads/*
+!uploads/.gitkeep

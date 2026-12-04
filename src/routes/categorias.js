@@ -1,11 +1,12 @@
-// src/routes/categorias.js · Rutas REST de categorías
+// src/routes/categorias.js · Leer es público; crear/editar requiere sesión; borrar solo admin
 const router = require('express').Router();
 const c = require('../controllers/categoriaController');
+const { proteger, soloRol } = require('../middlewares/auth');
 
-router.get('/', c.listar);          // GET    /api/categorias
-router.get('/:id', c.obtener);      // GET    /api/categorias/:id
-router.post('/', c.crear);          // POST   /api/categorias
-router.put('/:id', c.actualizar);   // PUT    /api/categorias/:id
-router.delete('/:id', c.eliminar);  // DELETE /api/categorias/:id
+router.get('/', c.listar);
+router.get('/:id', c.obtener);
+router.post('/', proteger, c.crear);
+router.put('/:id', proteger, c.actualizar);
+router.delete('/:id', proteger, soloRol('admin'), c.eliminar);
 
 module.exports = router;

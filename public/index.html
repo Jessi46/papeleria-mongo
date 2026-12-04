@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- public/index.html · Página web que consume la API · Ing. Guilmar Urizar, Instructor Intecap CQH -->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -10,6 +9,15 @@
 <body>
   <header>
     <h1>Papelería "El Estudiante"</h1>
+    <div id="sesion">
+      <form id="formLogin">
+        <input type="email" id="email" placeholder="correo" required>
+        <input type="password" id="password" placeholder="contraseña" required>
+        <button>Entrar</button>
+      </form>
+      <span id="bienvenida" hidden></span>
+      <button id="salir" hidden>Salir</button>
+    </div>
   </header>
 
   <main>
@@ -33,7 +41,9 @@
         <input id="buscar" placeholder="Buscar por nombre...">
       </div>
       <table>
-        <thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
+        <thead>
+          <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+        </thead>
         <tbody id="tabla"></tbody>
       </table>
     </section>

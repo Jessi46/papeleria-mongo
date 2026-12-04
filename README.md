@@ -1,35 +1,32 @@
-# Papelería "El Estudiante" · API REST
+# Papelería «El Estudiante» · API REST
 
-API en Node + Express + Mongoose que administra la base papeleria (categorías y productos), con una página web que la consume.
+API en Node, Express y Mongoose para administrar categorías, productos, clientes y ventas de la papelería, con control de usuarios (JWT), imágenes de productos y una página web que consume la API.
+
+Autora: Jessica Valeska Cardona López
 
 ## Instalación
 1. npm install
-2. Copiar .env.ejemplo como .env y ajustar los valores
-3. Encender MongoDB
-4. npm run dev
+2. Copiar .env.ejemplo como .env y ajustar los valores.
+3. Encender MongoDB.
+4. npm run dev (en producción: npm start).
 5. Abrir http://localhost:3000
 
 ## Endpoints
-| Método | Ruta | Descripción |
-|---|---|---|
-| GET | /api/salud | Estado de la API |
-| GET | /api/categorias | Listar categorías |
-| GET | /api/categorias/:id | Obtener una categoría |
-| POST | /api/categorias | Crear categoría |
-| PUT | /api/categorias/:id | Actualizar categoría |
-| DELETE | /api/categorias/:id | Eliminar (409 si tiene productos) |
-| GET | /api/productos?q=texto&categoria=id | Listar y buscar productos |
-| GET | /api/productos/:id | Obtener un producto |
-| POST | /api/productos | Crear producto |
-| PUT | /api/productos/:id | Actualizar producto |
-| DELETE | /api/productos/:id | Eliminar producto |
+| Método | Ruta | Acceso | Respuesta |
+|---|---|---|---|
+| POST | /api/auth/registro | público (el primero queda admin) | 201 |
+| POST | /api/auth/login | público | 200 + token |
+| GET | /api/categorias, /api/productos | público | 200 |
+| POST, PUT | /api/categorias, /api/productos | con token | 201 / 200 |
+| DELETE | /api/categorias/:id, /api/productos/:id | solo admin | 204 |
+| POST | /api/productos/:id/imagen | con token (form-data, campo imagen) | 200 |
+| GET, POST | /api/clientes | con token | 200 / 201 |
+| GET, POST | /api/ventas | con token | 200 / 201 |
 
-## Pruebas en Postman
-Las 12 pruebas de la tabla de la guía se ejecutaron reutilizando una misma
-pestaña de Postman, cambiando método, URL y cuerpo en cada una. Por eso no
-se guardaron como peticiones separadas. Las evidencias de cada prueba
-(petición y código HTTP de respuesta) están en la carpeta capturas/
+Errores: 400 id inválido o archivo no permitido, 401 sin sesión, 403 sin permiso, 404 no existe, 409 repetido o sin stock, 422 datos inválidos.
 
-## Autor
-- Jessica Cardona
+## Pruebas
+La colección de Postman está en la carpeta postman/. Se ejecuta completa con Run collection.
 
+## Producción
+Ver .env.produccion.ejemplo y PRODUCCION.md.

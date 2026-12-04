@@ -9,7 +9,7 @@ const productoSchema = new Schema({
   stock: { type: Number, default: 0, min: [0, 'El stock no puede ser negativo'],
     validate: { validator: Number.isInteger, message: 'El stock debe ser un número entero' } },
   categoria_id: { type: Schema.Types.ObjectId, ref: 'Categoria', required: [true, 'La categoría es obligatoria'] },
-  activo: { type: Boolean, default: true }
+  imagen: { type: String, default: '' }, activo: { type: Boolean, default: true } 
 }, { timestamps: true });
 
 module.exports = model('Producto', productoSchema, 'productos');

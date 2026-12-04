@@ -1,13 +1,18 @@
 // public/app.js · Consume la API con fetch()
-const API = '/api';            // si la página está en otro servidor: 'http://localhost:3000/api'
+const API = '/api';   // si la página está en otro servidor: 'http://localhost:3000/api'
 const $ = id => document.getElementById(id);
 
-// Función única para hablar con la API
+// Sesión: guardar el token y enviarlo en cada petición
+let token = sessionStorage.getItem('token') || '';
+
+// Función única para hablar con la API (agrega el token si hay sesión)
 async function api(ruta, opciones = {}) {
-  const resp = await fetch(API + ruta, { ...opciones, headers: { 'Content-Type': 'application/json' } });
+  const headers = opciones.body instanceof FormData ? {} : { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const resp = await fetch(API + ruta, { ...opciones, headers });
   if (resp.status === 204) return null;
   const datos = await resp.json();
-  if (!resp.ok) throw new Error(datos.detalles ? datos.detalles.join(', ') : datos.error);
+  if (!resp.ok) throw new Error(datos.detalles ? datos.detalles.join(', ') : (datos.error || 'Error en la petición'));
   return datos;
 }
 
@@ -31,20 +36,25 @@ async function cargarProductos() {
   const { datos } = await api('/productos' + (q ? `?q=${encodeURIComponent(q)}` : ''));
   $('tabla').innerHTML = datos.map(p => `
     <tr>
+      <td>${p.imagen ? `<img src="${e(p.imagen)}" alt="">` : ''}</td>
       <td>${e(p.codigo)}</td><td>${e(p.nombre)}</td><td>${e(p.categoria_id?.nombre)}</td>
       <td>Q ${p.precio.toFixed(2)}</td><td>${p.stock}</td>
       <td class="acciones">
+        <label class="subir">Imagen<input type="file" accept="image/*" onchange="subirImagen('${p._id}', this)"></label>
         <button onclick="editar('${p._id}')">Editar</button>
         <button onclick="eliminar('${p._id}')">Eliminar</button>
       </td>
-    </tr>`).join('') || '<tr><td colspan="6">Sin productos</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="7">Sin productos</td></tr>';
 }
 
+// Guarda: POST si es nuevo, PUT si se está editando
 $('formProducto').addEventListener('submit', async ev => {
   ev.preventDefault();
   const id = $('id').value;
-  const cuerpo = { codigo: $('codigo').value, nombre: $('nombre').value, precio: +$('precio').value,
-    stock: +$('stock').value, categoria_id: $('categoria').value };
+  const cuerpo = {
+    codigo: $('codigo').value, nombre: $('nombre').value, precio: +$('precio').value,
+    stock: +$('stock').value, categoria_id: $('categoria').value
+  };
   try {
     await api(id ? `/productos/${id}` : '/productos', { method: id ? 'PUT' : 'POST', body: JSON.stringify(cuerpo) });
     mensaje(id ? 'Producto actualizado' : 'Producto creado');
@@ -55,7 +65,7 @@ $('formProducto').addEventListener('submit', async ev => {
 async function editar(id) {
   const { datos: p } = await api(`/productos/${id}`);
   $('id').value = p._id; $('codigo').value = p.codigo; $('nombre').value = p.nombre;
-  $('precio').value = p.precio; $('stock').value = p.stock; $('categoria').value = p.categoria_id?._id || '';
+  $('precio').value = p.precio; $('stock').value = p.stock; $('categoria').value = p.categoria_id?._id || p.categoria_id;
   $('tituloForm').textContent = 'Editar producto';
 }
 
@@ -69,4 +79,35 @@ function limpiar() { $('formProducto').reset(); $('id').value = ''; $('tituloFor
 $('cancelar').onclick = limpiar;
 $('buscar').addEventListener('input', cargarProductos);
 
+// Subir la imagen de un producto
+async function subirImagen(id, input) {
+  const datos = new FormData();
+  datos.append('imagen', input.files[0]);
+  try { await api(`/productos/${id}/imagen`, { method: 'POST', body: datos }); mensaje('Imagen subida'); cargarProductos(); }
+  catch (err) { mensaje(err.message, true); }
+}
+
+// Sesión: iniciar y cerrar
+$('formLogin').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  try {
+    const r = await api('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email: $('email').value, password: $('password').value })
+    });
+    token = r.token;
+    sessionStorage.setItem('token', token);
+    sessionStorage.setItem('nombre', r.usuario.nombre);
+    mostrarSesion();
+  } catch (err) { mensaje(err.message, true); }
+});
+$('salir').onclick = () => { token = ''; sessionStorage.clear(); mostrarSesion(); };
+
+function mostrarSesion() {
+  const hay = Boolean(token);
+  $('formLogin').hidden = hay; $('bienvenida').hidden = !hay; $('salir').hidden = !hay;
+  $('bienvenida').textContent = hay ? `Hola, ${sessionStorage.getItem('nombre')}` : '';
+}
+
+mostrarSesion();
 cargarCategorias().then(cargarProductos).catch(err => mensaje('No se pudo conectar con la API: ' + err.message, true));

@@ -14,6 +14,9 @@ function manejarErrores(err, req, res, next) {
   if (err.code === 11000) {                      // valor repetido en campo unique
     return res.status(409).json({ ok: false, error: `Ya existe un registro con ese ${Object.keys(err.keyValue).join(', ')}` });
   }
+  if (err.name === 'MulterError') {   // problemas al subir archivos
+  return res.status(400).json({ ok: false, error: err.message });
+}
   const status = err.status || 500;
   if (status === 500) console.error(err);
   res.status(status).json({ ok: false, error: status === 500 ? 'Error interno del servidor' : err.message });
